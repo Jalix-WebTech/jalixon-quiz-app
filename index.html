@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101d35" />
+    <meta name="description" content="A simple, engaging knowledge quiz built by Jalixon." />
+    <title>Jalixon Quiz | Learn. Think. Grow.</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#start-screen" aria-label="Jalixon Quiz home">
+          <span class="brand-mark" aria-hidden="true">J</span>
+          <span class="brand-copy"><strong>JALIXON</strong><small>LEARN · THINK · GROW</small></span>
+        </a>
+        <span class="header-label">KNOWLEDGE CHALLENGE</span>
+      </header>
+
+      <div class="container">
+        <!-- Start screen: the entry point to the quiz. -->
+        <section class="screen active" id="start-screen" aria-labelledby="welcome-title">
+          <span class="eyebrow">YOUR NEXT CHALLENGE STARTS HERE</span>
+          <div class="hero-icon" aria-hidden="true">✦</div>
+          <h1 id="welcome-title">Welcome to the Quiz!</h1>
+          <p class="intro-copy">Test what you know, learn something new, and see how well you do.</p>
+          <button class="primary-button" id="start-btn" type="button">Start quiz <span aria-hidden="true">→</span></button>
+          <p class="micro-copy">20 questions · One question at a time</p>
+        </section>
+
+        <!-- Quiz screen: questions and answers are inserted by JavaScript. -->
+        <section class="screen" id="quiz-screen" aria-labelledby="question-text" aria-live="polite">
+          <div class="quiz-header">
+            <div class="quiz-topline"><span class="eyebrow">KNOWLEDGE CHALLENGE</span><span class="score-pill">Score <strong id="score">0</strong></span></div>
+            <div class="question-meta"><span>QUESTION <strong id="current-question">1</strong> <span class="muted">OF</span> <strong id="total-questions">20</strong></span><span class="muted">Choose one answer</span></div>
+            <h2 id="question-text">Question goes here</h2>
+          </div>
+          <div class="answers-container" id="answers-container"></div>
+          <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress" id="progress"></div>
+          </div>
+        </section>
+
+        <!-- Result screen: optional support and feedback actions live here. -->
+        <section class="screen" id="result-screen" aria-labelledby="result-title" aria-live="polite">
+          <span class="eyebrow">CHALLENGE COMPLETED</span>
+          <div class="result-icon" aria-hidden="true">✓</div>
+          <h1 id="result-title">Your results</h1>
+          <div class="result-info">
+            <p class="score-caption">YOU SCORED</p>
+            <p class="score-total"><span id="final-score">0</span><span class="score-divider">/</span><span id="max-score">20</span></p>
+            <div class="result-meter"><div id="result-meter-fill"></div></div>
+            <p id="result-message">Good job!</p>
+          </div>
+          <div class="result-actions">
+            <button class="primary-button" id="restart-btn" type="button">Try again <span aria-hidden="true">↻</span></button>
+            <button class="secondary-button" id="coffee-btn" type="button">☕ Buy me a coffee</button>
+            <a class="feedback-link" id="feedback-link" href="https://wa.me/2348055141240" target="_blank" rel="noopener noreferrer">Send feedback via WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </div>
+
+      <footer class="site-footer"><span>Made with care by <strong>Jalixon</strong></span><span>Keep learning. Keep growing.</span></footer>
+    </main>
+
+    <!-- Donation details are shown only when the visitor chooses to open them. -->
+    <div class="modal-backdrop" id="coffee-modal" hidden>
+      <section class="donation-modal" role="dialog" aria-modal="true" aria-labelledby="coffee-title" aria-describedby="coffee-description">
+        <button class="modal-close" id="close-coffee-modal" type="button" aria-label="Close support details">×</button>
+        <div class="modal-icon" aria-hidden="true">☕</div>
+        <span class="eyebrow">SUPPORT INDEPENDENT BUILDING</span>
+        <h2 id="coffee-title">Buy me a coffee</h2>
+        <p id="coffee-description">If this little project was useful or enjoyable, you can support its continued improvement. Your support is completely optional. Thank you!</p>
+        <div class="account-list">
+          <article class="account-card"><div><span class="account-bank">OPay</span><strong>9127463774</strong></div><button class="copy-button" type="button" data-copy="9127463774">Copy</button></article>
+          <article class="account-card"><div><span class="account-bank">Zenith Bank</span><strong>2123924421</strong></div><button class="copy-button" type="button" data-copy="2123924421">Copy</button></article>
+        </div>
+        <div class="account-holder"><span>ACCOUNT NAME</span><strong>Felix Oto-obong James</strong></div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        <button class="secondary-button modal-done" id="done-coffee-modal" type="button">Done</button>
+        <p class="privacy-note">Please verify the account name before making a transfer.</p>
+      </section>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
